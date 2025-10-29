@@ -1,0 +1,108 @@
+import unittest
+
+# STEP 1: Write the tests first (TDD Approach)
+
+
+class TestCalculator(unittest.TestCase):
+    Unit tests for Calculator class
+    
+    def setUp(self):
+        Set up test fixtures - runs before each test
+        self.calc = Calculator()
+    
+    Test 1: Addition
+    def test_add_positive_numbers(self):
+        """Test adding two positive numbers"""
+        result = self.calc.add(3, 5)
+        self.assertEqual(result, 8)
+    
+    def test_add_negative_numbers(self):
+        """Test adding negative numbers"""
+        result = self.calc.add(-2, -3)
+        self.assertEqual(result, -5)
+    
+    # Test 2: Subtraction
+    def test_subtract_positive_numbers(self):
+        """Test subtracting positive numbers"""
+        result = self.calc.subtract(10, 4)
+        self.assertEqual(result, 6)
+    
+    def test_subtract_negative_result(self):
+        """Test subtraction resulting in negative"""
+        result = self.calc.subtract(3, 8)
+        self.assertEqual(result, -5)
+    
+    # Test 3: Multiplication
+    def test_multiply_positive_numbers(self):
+        """Test multiplying positive numbers"""
+        result = self.calc.multiply(4, 5)
+        self.assertEqual(result, 20)
+    
+    def test_multiply_by_zero(self):
+        """Test multiplication by zero"""
+        result = self.calc.multiply(5, 0)
+        self.assertEqual(result, 0)
+    
+    # Test 4: Division
+    def test_divide_positive_numbers(self):
+        """Test dividing positive numbers"""
+        result = self.calc.divide(10, 2)
+        self.assertEqual(result, 5.0)
+    
+    def test_divide_by_zero(self):
+        """Test division by zero raises exception"""
+        with self.assertRaises(ValueError):
+            self.calc.divide(10, 0)
+    
+    def test_divide_with_float_result(self):
+        """Test division with decimal result"""
+        result = self.calc.divide(7, 2)
+        self.assertAlmostEqual(result, 3.5)
+
+
+
+STEP 2: Write the implementation
+
+
+class Calculator:
+    """A simple calculator class demonstrating TDD"""
+    
+    def add(self, a, b):
+        """Add two numbers"""
+        return a + b
+    
+    def subtract(self, a, b):
+        """Subtract b from a"""
+        return a - b
+    
+    def multiply(self, a, b):
+        """Multiply two numbers"""
+        return a * b
+    
+    def divide(self, a, b):
+        """Divide a by b"""
+        if b == 0:
+            raise ValueError("Cannot divide by zero")
+        return a / b
+
+
+ STEP 3: Run the tests
+
+
+if _name_ == '_main_':
+    Create a test suite
+    suite = unittest.TestLoader().loadTestsFromTestCase(TestCalculator)
+    
+    Run tests with verbose output
+    runner = unittest.TextTestRunner(verbosity=2)
+    result = runner.run(suite)
+    
+     Print summary
+    print("\n" + "="*50)
+    print("TEST SUMMARY")
+    print("="*50)
+    print(f"Tests run: {result.testsRun}")
+    print(f"Successes: {result.testsRun - len(result.failures) - len(result.errors)}")
+    print(f"Failures: {len(result.failures)}")
+    print(f"Errors: {len(result.errors)}")
+    print("="*50)
